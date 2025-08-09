@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Currículum — Joel</title>
+  <meta name="description" content="Currículum Vitae online - plantilla simple y responsiva" />
+
+  <!-- JSON-LD (schema.org) para mejor SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Tu Nombre",
+    "jobTitle": "Desarrollador Frontend",
+    "url": "https://tusitio.example",
+    "sameAs": ["https://github.com/tuusuario","https://www.linkedin.com/in/tuusuario"]
+  }
+  </script>
+
+  <!-- Tipografía simple -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #0ea5a4;
+      --text: #0f172a;
+      --glass: rgba(255,255,255,0.6);
+    }
+    [data-theme="dark"]{
+      --bg: #071022;
+      --card: #071827;
+      --muted: #9ca3af;
+      --accent: #4fd1c5;
+      --text: #e6eef6;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{background:linear-gradient(180deg,var(--bg),#ffffff);color:var(--text);padding:24px}
+
+    .container{max-width:980px;margin:0 auto;background:var(--card);border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.08);overflow:hidden;display:grid;grid-template-columns:320px 1fr}
+
+    /* Header / Left column (foto + datos) */
+    .sidebar{padding:28px;background:linear-gradient(180deg,var(--glass),transparent);border-right:1px solid rgba(0,0,0,0.04)}
+    .avatar{width:120px;height:120px;border-radius:12px;object-fit:cover;display:block;margin:0 auto;border:4px solid rgba(255,255,255,0.06)}
+    .name{text-align:center;margin-top:14px;font-weight:700;font-size:20px}
+    .role{text-align:center;color:var(--muted);margin-top:6px;font-weight:600}
+    .contact{margin-top:18px;font-size:14px}
+    .contact a{color:var(--accent);text-decoration:none}
+    .section{margin-top:22px}
+    .section h3{font-size:13px;margin:0 0 10px 0;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{background:transparent;padding:6px 10px;border-radius:999px;border:1px dashed rgba(0,0,0,0.06);font-size:13px}
+    .skill:hover{background:rgba(15, 27, 27, 0.02);cursor:pointer;transition:background 0.2s ease-in-out}
+    /* Main content (experiencia, educación) */
+    .main{padding:28px}
+    .item{margin-bottom:18px}
+    .item .title{font-weight:600}
+    .item .meta{font-size:13px;color:var(--muted)}
+    .item p{margin:8px 0 0 0;color:var(--text);opacity:0.95}
+
+    /* Controls */
+    .controls{display:flex;gap:10px;justify-content:flex-end;padding:12px 24px;background:transparent}
+    .btn{background:var(--accent);border:none;color:white;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    .btn.secondary{background:transparent;border:1px solid rgba(0,0,0,0.08);color:var(--text)}
+
+    /* responsive */
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr;}
+      .sidebar{border-right:none;border-bottom:1px solid rgba(0,0,0,0.05)}
+      .controls{justify-content:space-between}
+    }
+
+    /* Print friendly */
+    @media print{
+      body{background:white;padding:0}
+      .controls{display:none}
+      .container{box-shadow:none;border-radius:0}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls" role="toolbar" aria-label="Controles del currículum">
+    <div>
+      <button class="btn" onclick="window.print()">Imprimir / Descargar PDF</button>
+      <button class="btn secondary" id="themeToggle">Modo oscuro</button>
+    </div>
+  </div>
+
+  <main class="container" id="cvRoot">
+    <aside class="sidebar">
+      <!-- FOTO: reemplaza el src por tu foto -->
+      <img class="avatar" src="avatar_ciper.png" alt="Foto mia">
+
+      <div class="name">Joel Elias Argotte Marichal</div>
+      <div class="role">Desarrollador Frontend • Diseñador</div>
+
+      <div class="section contact">
+        <h3>Contacto</h3>
+        <div>Email: <a href="mailto:joelargottedev@gmail.com">joelargottedev@gmail.com</a></div>
+        <div>Tel: <a href="tel:+573006865707">+57 300 686 5707</a></div>
+        <div><a href="https://www.linkedin.com/in/joel-elias-argotte-marichal-software-development/?originalSubdomain=co" target="_blank">LinkedIn</a> · <a href="https://github.com/JoelEliasArg" target="_blank">GitHub</a></div>
+      </div>
+
+      <div class="section">
+        <h3>Sobre mí</h3>
+        <p style="font-size:14px;color:var(--text);opacity:0.9">Soy un Desarrollador de software en busca de crear y mejorar los sistemas y tecnologias.</p>
+      </div>
+
+      <div class="section">
+        <h3>Habilidades</h3>
+        <div class="skills">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">React</span>
+          <span class="skill">Node.js</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Idiomas</h3>
+        <div>- Español (nativo)</div>
+        <div>- Inglés (B1)</div>
+      </div>
+
+    </aside>
+
+    <section class="main">
+      <div class="section">
+        <h3>Experiencia</h3>
+
+        <article class="item">
+          <div class="title">Desarrollador Frontend — Empresa X</div>
+          <div class="meta">Ene 2022 — Presente · Bogotá, Colombia</div>
+          <p>Trabajé en interfaces responsivas, optimización de rendimiento y componentes reutilizables. Lideré la migración a un sistema de diseño.</p>
+        </article>
+
+        <article class="item">
+          <div class="title">Practicante de Desarrollo — Empresa Y</div>
+          <div class="meta">Jul 2021 — Dic 2021 · Remoto</div>
+          <p>Participé en proyectos web, pruebas unitarias y documentación técnica.</p>
+        </article>
+
+      </div>
+
+      <div class="section">
+        <h3>Educación</h3>
+        <article class="item">
+          <div class="title">Ingeniería de Sistemas — Universidad de Manizales</div>
+          <div class="meta">2023 — 2027</div>
+          <p>Tesis: Aplicación web para Gestión de citas médicas.</p>
+        </article>
+      </div>
+
+      <div class="section">
+        <h3>Proyectos</h3>
+        <article class="item">
+          <div class="title">Proyecto A — Sitio web/Repo</div>
+          <div class="meta">Link: <a href="#">github.com/tuusuario/proyecto-a</a></div>
+          <p>Descripción corta del proyecto y tu rol.</p>
+        </article>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // Script mínimo: modo oscuro, y consejos para personalizar
+    (function(){
+      const btn = document.getElementById('themeToggle');
+      const root = document.documentElement;
+      // leer preferencia del sistema o de localStorage
+      const stored = localStorage.getItem('cv-theme');
+      if(stored === 'dark' || (!stored && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+        document.documentElement.setAttribute('data-theme','dark');
+        btn.textContent = 'Modo claro';
+      }
+      btn.addEventListener('click', ()=>{
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if(isDark){
+          document.documentElement.removeAttribute('data-theme');
+          btn.textContent = 'Modo oscuro';
+          localStorage.setItem('cv-theme','light');
+        } else {
+          document.documentElement.setAttribute('data-theme','dark');
+          btn.textContent = 'Modo claro';
+          localStorage.setItem('cv-theme','dark');
+        }
+      });
+
+    })();
+  </script>
+
+
+
+</body>
+</html>
